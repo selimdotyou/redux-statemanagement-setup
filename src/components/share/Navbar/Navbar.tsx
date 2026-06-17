@@ -1,13 +1,7 @@
+import { ModeToggle } from "@/components/mode-toggle";
 import {
     Menubar,
-    MenubarContent,
-    MenubarGroup,
-    MenubarItem,
     MenubarMenu,
-    MenubarRadioGroup,
-    MenubarRadioItem,
-    MenubarSeparator,
-    
     MenubarTrigger,
 } from "@/components/ui/menubar"
 import { NavLink } from "react-router";
@@ -27,29 +21,12 @@ const Navbar = () => {
                     </NavLink>
                 </MenubarMenu>
                 <MenubarMenu>
-                    <NavLink className={({ isActive }) => isActive ? "text-blue-500 font-bold" : "text-gray-500" } to="/view">
-                        <MenubarTrigger>View</MenubarTrigger>
+                    <NavLink className={({ isActive }) => isActive ? "text-blue-500 font-bold" : "text-gray-500" } to="/todo">
+                        <MenubarTrigger>Todo</MenubarTrigger>
                     </NavLink>
                 </MenubarMenu>
                 <MenubarMenu>
-                    <NavLink className={({ isActive }) => isActive ? "text-blue-500 font-bold" : "text-gray-500" } to="/profiles">
-                        <MenubarTrigger>Profiles</MenubarTrigger>
-                    </NavLink>
-                    <MenubarContent>
-                        <MenubarRadioGroup value="benoit">
-                            <MenubarRadioItem value="andy">Andy</MenubarRadioItem>
-                            <MenubarRadioItem value="benoit">Benoit</MenubarRadioItem>
-                            <MenubarRadioItem value="Luis">Luis</MenubarRadioItem>
-                        </MenubarRadioGroup>
-                        <MenubarSeparator />
-                        <MenubarGroup>
-                            <MenubarItem inset>Edit...</MenubarItem>
-                        </MenubarGroup>
-                        <MenubarSeparator />
-                        <MenubarGroup>
-                            <MenubarItem inset>Add Profile...</MenubarItem>
-                        </MenubarGroup>
-                    </MenubarContent>
+                    <MenubarTrigger><ModeToggle /></MenubarTrigger>     
                 </MenubarMenu>
             </Menubar>
         </div>
